@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+echo "[*] Delete objects."
+
+set -e
+
+if [ -z "$1" ]; then
+    echo "There needs to be a bucket name eg. ./delete my-bucket-name"
+    exit 1
+fi
+
+
+aws s3api list-objects-v2 --bucket $1 --query Contents[].Key | jq -n '{Objects: [input | .[] | {Key: .}]}' > /tmp/delete_objects.json
+
+
+aws s3api delete-objects --bucket $1 --delete file:///tmp/delete_objects.json

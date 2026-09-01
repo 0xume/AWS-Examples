@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+echo "[*] Delete bucket."
+
+# Check for bucket name
+if [ -z "$1" ]; then
+    echo "There needs too be a bucket name eg. ./bucket my-bucket-name"
+    exit 1
+fi
+
+aws s3api delete-bucket --bucket $1
