@@ -1,0 +1,15 @@
+{
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::540389264065:americancatty"
+      },
+      "Action": ["s3:ListBucket", "s3:GetObject", "s3:PutObject"],
+      "Resource": [
+        "arn:aws:s3:::ume-bucket-policy",
+        "arn:aws:s3:::ume-bucket-policy/*"
+      ]
+    }
+  ]
+}

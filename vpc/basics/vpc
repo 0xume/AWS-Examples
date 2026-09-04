@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# Create our vpc
+
+export VPC_ID = $(aws ec2 create-vpc --cidr-block "172.1.0.0/16" --region us-east-1 --tag-specifications 'ResourceType=vpc, Tags=[{Key=Name, Value=my-vpc-2}]' --query Vpc.VpcId --output text)
+echo $VPC_ID
+
+# Create an IGW
+
+# Attach an IGW
+
+# Create a new subnet
+
+# Explictly associate subnet
+
+# Add a route for our RT to our IGW 

@@ -1,0 +1,9 @@
+aws sts assume-role \
+--role-arn arn:aws:iam::111122223333:role/ume-sts-stack-StsRole-VgUPfpbtzgmG \
+--role-session-name s3-access-ume \ 
+--profile sts#!/usr/bin/env bash
+
+aws cloudformation deploy \
+--template-file template.yaml \
+--stack-name ume-sts-stack \
+--capabilities CAPABILITY_IAM \
