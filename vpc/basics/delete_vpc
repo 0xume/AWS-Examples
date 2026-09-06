@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+
+set -e
+
+# Set the VPC ID
+
+VPC_ID=$1
+
+echo "Deleting VPC: $VPC_ID"
+
+# Find the Internet Gateway attached to our VPC
+
+IGW_ID=$(aws ec2 describe-internet-gateways \
+--filters "Name=attachment.vpc-id,Values=$VPC_ID" \
+--query 'InternetGateways[0].InternetGatewayId' \
+--output text)
+
+echo "Internet Gateway: $IGW_ID"
+
+# Detach the Internet Gateway
+
+aws ec2 detach-internet-gateway \
+--internet-gateway-id "$IGW_ID" \
+--vpc-id "$VPC_ID"
+
+# Delete the Internet Gateway
+
+aws ec2 delete-internet-gateway \
+--internet-gateway-id "$IGW_ID"
+
+# Find the subnet
+
+SUBNET_ID=$(aws ec2 describe-subnets \
+--filters "Name=vpc-id,Values=$VPC_ID" \
+--query 'Subnets[0].SubnetId' \
+--output text)
+
+echo "Subnet: $SUBNET_ID"
+
+# Delete the subnet
+
+aws ec2 delete-subnet \
+--subnet-id "$SUBNET_ID"
+
+# Find the main route table
+
+RT_ID=$(aws ec2 describe-route-tables \
+--filters \
+"Name=vpc-id,Values=$VPC_ID" \
+"Name=association.main,Values=true" \
+--query 'RouteTables[0].RouteTableId' \
+--output text)
+
+echo "Route Table: $RT_ID"
+
+# Delete the VPC
+
+aws ec2 delete-vpc \
+--vpc-id "$VPC_ID"
+
+echo "VPC deleted successfully"
