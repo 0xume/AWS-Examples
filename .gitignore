@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+cdk.out/
+*.pkg
+
+# Terraform
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+
+# Keys and anything else that must never leave this machine
+*.key
+*.pem
+.env
